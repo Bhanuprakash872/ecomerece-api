@@ -1,0 +1,57 @@
+# E-commerce Order & Product Management Platform
+
+A robust backend system for managing products, customer orders, and promotional coupons built with Node.js, Express, and MongoDB.
+
+## Features
+- Product catalog management (CRUD)
+- Order processing with status tracking
+- Automatic stock management
+- Coupon and discount system
+- Order cancellation with stock restoration
+
+## Tech Stack
+- Node.js
+- Express.js
+- MongoDB (Atlas)
+- Mongoose
+
+## Setup Instructions
+1. Clone this repository
+2. Run `npm install`
+3. Create `.env` file:
+4. Run `node server.js`
+5. Server runs on `http://localhost:5000`
+
+## API Endpoints
+
+### Products
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/products | Create a product |
+| GET | /api/products | Get all products |
+| GET | /api/products/:id | Get single product |
+| PUT | /api/products/:id | Update product |
+| DELETE | /api/products/:id | Delete product |
+
+### Orders
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/orders | Place an order |
+| GET | /api/orders | Get all orders |
+| GET | /api/orders/:id | Get single order |
+| PUT | /api/orders/:id | Update order status |
+| DELETE | /api/orders/:id | Cancel order |
+
+### Coupons
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/coupons | Create coupon |
+| GET | /api/coupons | Get all coupons |
+| PUT | /api/coupons/:id | Update coupon |
+| DELETE | /api/coupons/:id | Delete coupon |
+
+## Business Logic
+- When order is placed, stock reduces automatically
+- When order is cancelled, stock restores automatically
+- Coupon validation checks: active status, expiry date
+- Discount calculated as percentage of total amount
